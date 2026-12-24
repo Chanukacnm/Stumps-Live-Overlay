@@ -18,7 +18,7 @@ First open the dashboard and read the **Live** page. It names most problems.
 | The scorer cleared the whole match in Stumps, but the old score stays | The app does not trust a score that suddenly disappears. Press **Reset overlay** |
 | Only some of the last six balls are shown | Stumps sends only the current over. After a restart or a missed over, older balls are not known |
 | Balls left or run rate is missing | The match has no over limit, or it is a hundred-ball match |
-| Overlay is empty in PRISM | No match is live, or the URL is not complete. Open the URL in Safari to check |
+| Overlay is empty in PRISM | The scoreboard is hidden (press **Show scoreboard** on the **Live** page), no match is live, or the URL is not complete. Open the URL in Safari to check |
 | Overlay has a solid background in PRISM | See the end of the [PRISM guide](PRISM_SETUP.md#device-checklist) |
 | Too many login tries | Wait 10 minutes. Log in before match day, because a session lasts 7 days |
 | The video stops or becomes slow | This is PRISM or the network, not the scoreboard. Turn off **Save Recorded Video** and cool the phone |

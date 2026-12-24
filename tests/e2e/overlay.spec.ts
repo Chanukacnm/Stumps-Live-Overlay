@@ -94,6 +94,19 @@ test("does not play old events, then plays a new one once", async ({ page }) => 
   await expect(page.getByTestId("banner")).toHaveCount(0);
 });
 
+test("hidden means nothing on screen, and missed events are not played later", async ({ page }) => {
+  const box = await serve(page, payload(chase));
+  await open(page, "portrait");
+  await expect(page.getByTestId("board")).toBeVisible();
+  box.current = payload(chase, { visible: false }, { seq: 1, events: [event(1, "SIX")] });
+  await expect(page.locator(".ov")).toHaveCount(0);
+  const calls = box.calls;
+  await expect.poll(() => box.calls, { timeout: 10_000 }).toBeGreaterThan(calls);
+  box.current = payload(chase, {}, { seq: 1, events: [event(1, "SIX")] });
+  await expect(page.getByTestId("board")).toBeVisible();
+  await expect(page.getByTestId("banner")).toHaveCount(0);
+});
+
 test("shows no banner when animations are off", async ({ page }) => {
   const animations = { enabled: false, seconds: 3 };
   const box = await serve(page, payload(chase, { animations }));

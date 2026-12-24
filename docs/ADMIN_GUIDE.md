@@ -8,7 +8,7 @@ Open your site address on any phone. You stay logged in for 7 days. **Log out** 
 2. Type the **club ID** and press **Save**.
 3. Choose the **tournament**.
 4. **Matches:** keep **Go to the next match automatically** on. Set how long a result stays on screen.
-5. **Look:** choose theme, colours, size and position. The preview shows changes in a few seconds.
+5. **Look:** choose theme, colours, size (0.6 to 1.05) and position. The preview shows changes in a few seconds.
 6. **Logos:** add tournament, team and sponsor logos. Large photos are made smaller automatically.
 7. **Live:** choose **Portrait** or **Landscape** and press **Copy overlay URL**. Paste it into [PRISM](PRISM_SETUP.md).
 
@@ -35,6 +35,7 @@ After you choose a match by hand, it stays until it is completed. Then automatic
 
 | Button | What it does |
 |---|---|
+| Hide scoreboard / Show scoreboard | Takes the scoreboard off the video, or brings it back, in about 3 seconds. Scores still update while it is hidden |
 | Refresh now | Asks Stumps again at once |
 | Reset overlay | Clears the match and finds it again. Settings and URL stay |
 | Restart demo | Starts the demo matches from the beginning |

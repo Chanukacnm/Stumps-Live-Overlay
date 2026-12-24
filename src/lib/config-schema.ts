@@ -33,6 +33,8 @@ const branding = z.strictObject({
 });
 
 const editable = {
+  /** Off: the overlay page is empty, but scores still update. */
+  visible: z.boolean(),
   provider: z.enum(["demo", "stumps"]),
   clubId: stumpsId.nullable(),
   tournamentId: stumpsId.nullable(),
@@ -61,6 +63,7 @@ export function applyPatch(config: ChannelConfig, patch: ConfigPatch): ChannelCo
 
 export const configSchema = z.object({
   ...editable,
+  visible: z.boolean().default(true), // Settings saved by an older version do not have this field.
   selection: z.object({ matchId: stumpsId.nullable(), rev: z.number().int() }),
   resetRev: z.number().int(),
   refreshRev: z.number().int(),
@@ -71,6 +74,7 @@ export type ChannelConfig = z.infer<typeof configSchema>;
 
 export function defaultConfig(now: number): ChannelConfig {
   return {
+    visible: true,
     provider: "demo",
     clubId: null,
     tournamentId: null,

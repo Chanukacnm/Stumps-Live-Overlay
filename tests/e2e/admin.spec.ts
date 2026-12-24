@@ -35,6 +35,11 @@ test("the whole match day works on a phone, and the open overlay follows", async
   let reloads = 0;
   viewer.on("load", () => { reloads += 1; });
 
+  await page.getByRole("button", { name: "Hide scoreboard" }).click();
+  await expect(viewer.getByTestId("board")).toHaveCount(0, { timeout: 10_000 });
+  await page.getByRole("button", { name: "Show scoreboard" }).click();
+  await expect(viewer.getByTestId("board")).toBeVisible({ timeout: 10_000 });
+
   await nav("Look");
   await page.getByLabel("Theme").selectOption("classic");
   await page.getByLabel("Position").selectOption("top");

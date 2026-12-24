@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { configSchema, defaultConfig } from "@/lib/config-schema";
 import { MemoryKv } from "@/lib/kv";
 import { makeTestSecrets } from "../test-env";
 
@@ -126,6 +127,20 @@ describe("settings and overlay", () => {
     ]) expect((await PATCH(request("/x", "PATCH", JSON.stringify(patch)))).status, JSON.stringify(patch).slice(0, 60)).toBe(400);
     expect((await PATCH(request("/x", "PATCH", "{"))).status).toBe(400);
     expect((await adminState()).config).toEqual(config);
+  });
+  it("hides the scoreboard, and another change does not show it again", async () => {
+    const { channelId } = await adminState();
+    const shown = async () => (await (await getOverlay(channelId)).json()).visible;
+    expect(await shown()).toBe(true);
+    await PATCH(request("/x", "PATCH", JSON.stringify({ visible: false })));
+    await PATCH(request("/x", "PATCH", JSON.stringify({ look: { scale: 0.7 } })));
+    expect(await shown()).toBe(false);
+    await PATCH(request("/x", "PATCH", JSON.stringify({ visible: true })));
+    expect(await shown()).toBe(true);
+  });
+  it("settings from an older version stay visible", async () => {
+    const { visible: _visible, ...old } = defaultConfig(0);
+    expect(configSchema.parse(old).visible).toBe(true);
   });
   it("two admins changing different fields do not overwrite each other", async () => {
     await PATCH(request("/x", "PATCH", JSON.stringify({ look: { theme: "modern" } })));

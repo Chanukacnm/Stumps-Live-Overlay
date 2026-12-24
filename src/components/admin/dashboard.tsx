@@ -113,6 +113,8 @@ function LiveTab({ state, admin }: TabProps) {
         {state.phase === "live" && state.otherLive > 0 && <p className="text-sm font-medium text-amber-800">Another match of this tournament is also live. This match stays until it is completed. To change now, use Matches.</p>}
         <p className="hint">Connection: <b className={state.error ? "text-red-700" : "text-green-700"}>{state.error ? "Problem" : "Good"}</b> · Last update: {ago(state.lastSuccessAt, state.now)}</p>
         {state.error && <p className="text-sm text-red-700">{ERRORS[state.error.code]}</p>}
+        {!state.config.visible && <p className="rounded-xl bg-amber-100 p-3 text-sm text-amber-950"><b>The scoreboard is hidden.</b> Viewers see only the video. Scores still update.</p>}
+        <button className={`btn ${state.config.visible ? "btn-light" : ""}`} onClick={() => admin.save({ visible: !state.config.visible })}>{state.config.visible ? "Hide scoreboard" : "Show scoreboard"}</button>
         <div className="mt-1 grid grid-cols-2 gap-2">
           <button className="btn btn-light" onClick={() => admin.act({ type: "refresh" })}>Refresh now</button>
           <button className="btn btn-danger" onClick={() => { if (window.confirm("Clear the match on screen and start again? Your settings and the URL stay the same.")) void admin.act({ type: "reset" }); }}>Reset overlay</button>

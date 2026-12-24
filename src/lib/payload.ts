@@ -15,6 +15,7 @@ export function overlayPayload(config: ChannelConfig, rt: Runtime, now: number) 
 
   return {
     now,
+    visible: config.visible,
     demo: config.provider === "demo",
     phase: rt.phase,
     tournament: s?.tournamentName ?? rt.matches.find((m) => m.tournamentId === tournamentId)?.tournamentName ?? null,

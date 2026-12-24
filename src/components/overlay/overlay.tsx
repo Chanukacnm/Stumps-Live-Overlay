@@ -31,7 +31,8 @@ export function Overlay({ channelId, layout }: { channelId: string; layout: "por
     if (!answer) return;
     const result = takeNew(seen.current, answer.data);
     seen.current = result.seen;
-    if (!answer.data.animations.enabled) setQueue([]);
+    // Events that happen while hidden are not played later.
+    if (!answer.data.animations.enabled || !answer.data.visible) setQueue([]);
     else if (result.fresh.length) setQueue((q) => enqueue(q, result.fresh));
   }, [answer]);
 
@@ -48,7 +49,7 @@ export function Overlay({ channelId, layout }: { channelId: string; layout: "por
     return () => clearTimeout(timer);
   }, [event, seconds]);
 
-  if (!answer) return null;
+  if (!answer || !answer.data.visible) return null;
   const { data, receivedAt } = answer;
   const { look } = data;
   const age = (data.match?.ageMs ?? 0) + Math.max(0, now - receivedAt);
