@@ -1,0 +1,119 @@
+/* Plain CSS on purpose: the web view inside PRISM is not documented, so no new CSS features are used.
+   --u is one unit. The page is 108 units wide in portrait and 192 in landscape (1 unit = 10 px at full size). */
+html, body { margin: 0; padding: 0; background: transparent !important; overflow: hidden; }
+
+.ov {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; overflow: hidden; pointer-events: none;
+  --u: calc(100vw / 108 * var(--scale)); --panel: 10, 15, 28; --text: #fff; --dim: rgba(255, 255, 255, .72); --line: rgba(255, 255, 255, .14); --radius: 1.6;
+  color: var(--text); font-size: calc(var(--u) * 3); line-height: 1.2; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+.ov.landscape { --u: calc(100vw / 192 * var(--scale)); font-size: calc(var(--u) * 2.5); }
+.ov *, .ov *::before { box-sizing: border-box; }
+.ov i, .ov em { font-style: normal; }
+
+.font-system { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+.font-condensed { font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", Arial, sans-serif; }
+.font-rounded { font-family: ui-rounded, "Arial Rounded MT Bold", "Nunito", Arial, sans-serif; }
+.font-serif { font-family: Georgia, "Times New Roman", serif; }
+
+.at-top { align-items: flex-start; } .at-bottom { align-items: flex-end; }
+.to-left { justify-content: flex-start; } .to-center { justify-content: center; } .to-right { justify-content: flex-end; }
+.stack { position: relative; margin: var(--safe) 0; width: calc(var(--u) * 102); max-width: 100vw; }
+.landscape .stack { width: calc(var(--u) * 180); }
+
+.board { background: rgba(var(--panel), var(--opacity)); border-radius: calc(var(--u) * var(--radius)); overflow: hidden; }
+.board > * { padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4); }
+.board header { display: flex; align-items: center; gap: calc(var(--u) * 1.4); padding-top: calc(var(--u) * .8); padding-bottom: calc(var(--u) * .8); background: var(--primary); color: var(--on-primary); font-size: .82em; font-weight: 600; }
+.cup { height: calc(var(--u) * 4); max-width: calc(var(--u) * 10); object-fit: contain; }
+.cup-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label { white-space: nowrap; }
+.demo { background: #dc2626; color: #fff; padding: 0 .5em; border-radius: .25em; font-weight: 800; letter-spacing: .06em; }
+.stale { background: rgba(0, 0, 0, .55); color: #fde68a; padding: 0 .5em; border-radius: .25em; font-weight: 600; font-size: .85em; white-space: nowrap; }
+
+.logo { width: calc(var(--u) * 7.5); height: calc(var(--u) * 7.5); object-fit: contain; flex: none; }
+.score { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.team { flex: 1; min-width: 0; }
+.team b { display: block; font-size: 1.5em; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team span { display: block; color: var(--dim); font-size: .85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runs { font-size: 2.9em; font-weight: 800; line-height: 1; white-space: nowrap; }
+.runs i { opacity: .8; font-size: .75em; }
+.overs { text-align: right; white-space: nowrap; }
+.overs b { display: block; font-size: 1.4em; }
+.overs span { color: var(--dim); font-size: .72em; }
+
+.players { display: flex; gap: calc(var(--u) * 3); border-top: 1px solid var(--line); }
+.batters, .bowler { flex: 1; min-width: 0; }
+.batters > div, .bowler { display: flex; justify-content: space-between; gap: .5em; }
+.bowler { align-items: flex-start; border-left: 1px solid var(--line); padding-left: calc(var(--u) * 3); }
+.players span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.players b { white-space: nowrap; }
+.players i { color: var(--dim); font-weight: 400; font-size: .85em; }
+.batters > div { opacity: .85; }
+.batters .on-strike { opacity: 1; }
+.batters .on-strike span::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .4em; border-radius: 50%; background: var(--secondary); vertical-align: .1em; }
+
+.bottom { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * .8) calc(var(--u) * 2.4); border-top: 1px solid var(--line); }
+.chase { flex: 1 0 auto; white-space: nowrap; }
+.rates { display: flex; gap: 1em; font-size: .85em; color: var(--dim); white-space: nowrap; }
+.rates b { color: var(--text); }
+.balls { display: flex; gap: calc(var(--u) * .8); }
+.portrait .balls { width: 100%; }
+.ball { min-width: calc(var(--u) * 5); height: calc(var(--u) * 5); padding: 0 calc(var(--u) * .8); border-radius: calc(var(--u) * 2.5); display: flex; align-items: center; justify-content: center; font-size: .82em; font-weight: 700; background: rgba(128, 128, 128, .35); white-space: nowrap; }
+.ball.four { background: var(--primary); color: var(--on-primary); }
+.ball.six { background: var(--secondary); color: var(--on-secondary); }
+.ball.wicket { background: #dc2626; color: #fff; }
+.ball.extra { background: transparent; border: calc(var(--u) * .25) solid var(--dim); }
+
+.versus { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2); font-size: 1.25em; min-height: calc(var(--u) * 10); }
+.versus b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.versus i { color: var(--dim); }
+.totals > div { display: flex; align-items: center; gap: calc(var(--u) * 1.4); font-size: 1.15em; padding: calc(var(--u) * .4) 0; }
+.totals .logo { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+.totals span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.totals i { color: var(--dim); font-size: .8em; }
+.result { margin-top: calc(var(--u) * .8); font-size: 1.35em; font-weight: 800; color: var(--secondary); }
+
+.sponsor { background: rgba(255, 255, 255, .95); color: #111827; text-align: center; height: calc(var(--u) * 6); overflow: hidden; }
+.board > .sponsor { padding-top: calc(var(--u) * .6); padding-bottom: calc(var(--u) * .6); }
+.sponsor .fade { height: 100%; display: flex; align-items: center; justify-content: center; }
+.sponsor-logo { height: 100%; max-width: 80%; object-fit: contain; }
+
+/* Landscape: one low wide bar */
+.landscape .board { display: grid; grid-template-columns: minmax(0, 70fr) minmax(0, 55fr) minmax(0, 63fr); }
+.landscape .board header, .landscape .versus, .landscape .finished, .landscape .sponsor { grid-column: 1 / -1; }
+.landscape .players { flex-direction: column; gap: calc(var(--u) * .3); justify-content: center; border-top: 0; border-left: 1px solid var(--line); font-size: .9em; }
+.landscape .batters, .landscape .bowler { flex: none; }
+.landscape .bowler { border-left: 0; padding-left: 0; color: var(--dim); }
+.landscape .bottom { border-top: 0; border-left: 1px solid var(--line); align-content: center; }
+.landscape .balls { width: 100%; }
+.landscape .ball { min-width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); }
+.landscape .finished { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 4); }
+.landscape .totals { flex: 1; min-width: 0; }
+
+/* Themes */
+.theme-minimal { --panel: 0, 0, 0; --radius: 1; }
+.theme-minimal .board header { background: transparent; color: var(--dim); padding-bottom: 0; }
+.theme-minimal .team span, .theme-minimal .rates, .theme-minimal .overs span { display: none; }
+.theme-minimal .players, .theme-minimal .bottom { border-color: transparent; }
+.theme-minimal .board > * { padding-top: calc(var(--u) * .5); padding-bottom: calc(var(--u) * .5); }
+.theme-modern { --panel: 15, 23, 42; --radius: 0; }
+.theme-modern .score { border-left: calc(var(--u) * 1.2) solid var(--secondary); }
+.theme-modern .runs { background: var(--primary); color: var(--on-primary); padding: calc(var(--u) * .8) calc(var(--u) * 1.6); transform: skewX(-6deg); }
+.theme-modern .team b, .theme-modern .cup-name, .theme-modern .versus b { text-transform: uppercase; }
+.theme-classic { --panel: 18, 50, 32; --text: #fdf6e3; --dim: rgba(253, 246, 227, .75); --line: rgba(253, 246, 227, .35); --radius: .6; }
+.theme-classic .board { border: calc(var(--u) * .4) solid #fdf6e3; }
+.theme-classic .runs, .theme-classic .overs b { background: #0c0c0c; color: #fdf6e3; padding: calc(var(--u) * .5) calc(var(--u) * 1.2); border-radius: calc(var(--u) * .4); }
+
+/* Event banner. Only transform and opacity move, which the phone can do without repainting. */
+.banner { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: calc(var(--u) * 1.5); padding: calc(var(--u) * 1.8) calc(var(--u) * 3); display: flex; align-items: center; justify-content: center; gap: .6em; flex-wrap: wrap; text-align: center;
+  background: var(--primary); color: var(--on-primary); border-radius: calc(var(--u) * var(--radius)); font-size: 1.3em; animation: banner var(--seconds) ease both; will-change: transform, opacity; }
+.at-top .banner { bottom: auto; top: 100%; margin: calc(var(--u) * 1.5) 0 0; }
+.banner strong { font-size: 2em; font-weight: 900; letter-spacing: .04em; line-height: 1; }
+.banner.is-six, .banner.is-winner, .banner.is-target { background: var(--secondary); color: var(--on-secondary); }
+.banner.is-wicket { background: #dc2626; color: #fff; }
+.banner.is-wide, .banner.is-no_ball, .banner.is-over_completed { background: rgba(17, 24, 39, .92); color: #fff; font-size: .85em; }
+.is-four strong, .is-six strong, .is-wicket strong { animation: pop .5s ease .15s both; }
+.fade { animation: fade .5s ease both; }
+@keyframes banner { 0% { opacity: 0; transform: translateY(40%) scale(.96); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-15%); } }
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

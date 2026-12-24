@@ -1,0 +1,14 @@
+{
+  "change": "001-stumps-live-overlay",
+  "phase": "verify",
+  "branch": "",
+  "size": "architectural",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-24T16:50:11Z"},
+    "spec": {"status":"done","at":"2026-12-24T16:52:16Z"},
+    "design": {"status":"done","at":"2026-12-24T16:52:23Z"},
+    "tasks": {"status":"done","at":"2026-12-24T16:53:21Z"},
+    "build": {"status":"done","at":"2026-12-24T17:25:33Z"},
+    "verify": {"status":"partial","at":"2026-12-24T17:25:37Z"}
+  }
+}

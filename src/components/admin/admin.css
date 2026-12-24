@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-slate-100 text-slate-900 antialiased; }
+  button { @apply cursor-pointer; }
+}
+@layer components {
+  .card { @apply rounded-2xl bg-white p-4 shadow-sm; }
+  .card h2 { @apply mb-3 text-base font-semibold; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white disabled:opacity-40; }
+  .btn-light { @apply bg-slate-200 text-slate-900; }
+  .btn-danger { @apply bg-red-600; }
+  /* 16 px text stops iPhone Safari from zooming into the field. */
+  .field { @apply min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-base; }
+  .hint { @apply text-sm text-slate-600; }
+}
